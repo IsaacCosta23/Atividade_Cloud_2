@@ -1,0 +1,13 @@
+{
+  "name": "cloud-sprint",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quadro de tarefas acadêmicas com pipeline CI/CD e deploy Docker no Render",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/board.test.js test/server.test.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/board.js"
+  }
+}

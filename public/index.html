@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Sprint | Quadro da equipe</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="38" height="38"><span>cloud<span class="brand-light">sprint</span></span></a>
+    <div class="workspace-label">ESPAÇO DA EQUIPE</div>
+    <a class="nav-item active" href="#board">▦ <span>Quadro de tarefas</span></a>
+    <a class="nav-item" href="#team">◎ <span>Integrantes</span></a>
+    <div class="side-note"><span class="eyebrow">CLOUD COMPUTING</span><p>Uma entrega de cada vez.</p><small>Atividade prática 2<br>Faculdade ESUDA</small></div>
+    <div class="side-footer">Isaac Costa<br>Helton Santos<br>Altamir Martins</div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Projetos <span class="slash">/</span> <strong>Cloud Sprint</strong></span><span class="team-avatars" aria-label="Equipe: Isaac, Helton e Altamir"><i>IC</i><i>HS</i><i>AM</i></span></header>
+    <section class="heading" id="board"><div><span class="eyebrow">PROJETO ACADÊMICO</span><h1>Menos pendências.<br>Mais entregas.</h1><p>Organize as tarefas e acompanhe o ritmo da sua equipe.</p></div><button class="primary" id="new-task">＋ Nova tarefa</button></section>
+    <section class="metrics" aria-label="Resumo das tarefas">
+      <div><span>Total de tarefas</span><strong id="total">0</strong><small>no quadro</small></div>
+      <div><span>Em andamento</span><strong id="doing">0</strong><small>em desenvolvimento</small></div>
+      <div><span>Concluídas</span><strong id="done">0</strong><small>entregas finalizadas</small></div>
+      <div class="progress-metric"><span>Progresso geral</span><strong id="percent">0%</strong><progress id="progress" max="100" value="0" aria-label="Progresso geral"></progress></div>
+    </section>
+    <section class="board-area"><div class="board-toolbar"><div><h2>Quadro da equipe</h2><span id="visible-count">0 tarefas</span></div><div class="filters"><label class="sr-only" for="search">Buscar tarefa</label><input id="search" type="search" placeholder="Buscar tarefa..." maxlength="100"><label class="sr-only" for="owner-filter">Filtrar integrante</label><select id="owner-filter"><option value="">Todos os integrantes</option><option>Isaac Costa</option><option>Helton Santos</option><option>Altamir Martins</option></select></div></div>
+      <div class="kanban"><section class="column"><h3><span class="dot todo"></span>A fazer <span class="count" id="count-todo">0</span></h3><div id="todo" class="task-list"></div></section><section class="column"><h3><span class="dot doing"></span>Em andamento <span class="count" id="count-doing">0</span></h3><div id="doing-list" class="task-list"></div></section><section class="column"><h3><span class="dot done"></span>Concluídas <span class="count" id="count-done">0</span></h3><div id="done-list" class="task-list"></div></section></div>
+    </section>
+    <section class="bottom-area" id="team"><div><h2>Construído em equipe</h2><p>Isaac Costa, Helton Santos e Altamir Martins</p><small>Dados salvos neste navegador. O quadro inicia com exemplos ilustrativos e não sincroniza entre dispositivos.</small></div><button class="secondary" id="export">Exportar backup JSON</button></section>
+    <footer><span id="server-status">Verificando servidor...</span><span>Cloud Sprint <span id="version">v1.0.0</span></span></footer>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+  </main>
+  <dialog id="task-dialog"><form id="task-form"><div class="dialog-head"><h2 id="dialog-title">Nova tarefa</h2><button type="button" id="cancel" class="icon-button" aria-label="Fechar">×</button></div><input type="hidden" id="task-id"><label for="title">Título da tarefa</label><input id="title" required maxlength="100" placeholder="O que precisa ser feito?"><label for="owner">Responsável</label><select id="owner"><option>Isaac Costa</option><option>Helton Santos</option><option>Altamir Martins</option></select><div class="form-row"><div><label for="priority">Prioridade</label><select id="priority"><option value="alta">Alta</option><option value="media" selected>Média</option><option value="baixa">Baixa</option></select></div><div><label for="status">Situação</label><select id="status"><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="done">Concluída</option></select></div></div><p id="form-error" role="alert"></p><button class="primary save" type="submit">Salvar tarefa</button></form></dialog>
+</body>
+</html>

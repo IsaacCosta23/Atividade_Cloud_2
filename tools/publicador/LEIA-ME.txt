@@ -1,0 +1,27 @@
+PUBLICAR CLOUD SPRINT - NAVEGADOR E MFA
+
+1. Feche a janela do publicador anterior e extraia todos os arquivos deste ZIP.
+   Abra Publicar_Cloud_Sprint_MFA.exe ou Publicar_GitHub.cmd com dois cliques.
+2. O programa confere os arquivos e executa os testes.
+3. Se o navegador abrir, entre como IsaacCosta23 e conclua o MFA solicitado pelo GitHub.
+4. Aguarde a mensagem COMMIT PUBLICADO E CONFIRMADO.
+5. O programa abre a pagina Actions. Aguarde os dois jobs terminarem.
+
+O programa usa a pasta original do projeto quando ela existe. Se o projeto nao estiver disponivel, extrai uma copia do codigo incluido no executavel para uma nova pasta na Area de Trabalho.
+
+Esta versao usa Git Credential Manager, o mesmo metodo adotado no projeto da eletiva de IA.
+Ela nao depende de gh auth login nem da credencial do GitHub CLI.
+O MFA continua ativo e a autenticacao usa o modo browser.
+Se a conta ja estiver autorizada no gerenciador, pode nao haver novo pedido de login.
+
+Necessario: Git for Windows com Git Credential Manager e Node.js 24 ou superior.
+Nao exige executar como administrador.
+Nao inclui senha ou token, nao usa push forcado e nao cria commits em nome dos colegas.
+Nao altera os helpers globais do Git. As sobrescritas valem somente para os comandos do publicador.
+Nao desativa protecoes do Windows ou politicas de execucao do PowerShell.
+O deploy no Render ainda precisa ser conectado depois da publicacao.
+
+Em caso de erro, a janela permanece aberta e informa o caminho do log em output/publicacao na pasta do projeto.
+
+O executavel foi compilado para este projeto e nao possui assinatura digital comercial.
+O codigo-fonte esta em tools/publicador/Program.cs.

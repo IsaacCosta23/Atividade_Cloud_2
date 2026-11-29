@@ -1,0 +1,69 @@
+name: CI - testes e contêiner
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Testes da aplicação
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validar JavaScript
+        run: npm run check
+      - name: Testes de comportamento e rotas
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          npm test 2>&1 | tee evidence/tests.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-dos-testes
+          path: evidence/
+          retention-days: 14
+
+  container:
+    name: Build e teste do Docker
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir imagem
+        run: docker build --tag cloud-sprint:${{ github.sha }} .
+      - name: Iniciar contêiner sem privilégios
+        run: docker run --detach --name cloud-sprint --publish 3000:3000 --env RENDER_GIT_COMMIT=${{ github.sha }} cloud-sprint:${{ github.sha }}
+      - name: Verificar aplicação e commit no contêiner
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          curl --fail --retry 12 --retry-connrefused --retry-delay 2 http://localhost:3000/health
+          node --input-type=module -e "const r=await fetch('http://localhost:3000/api/status');const s=await r.json();if(!r.ok||s.status!=='ok'||s.commit!==process.env.EXPECTED_COMMIT)process.exit(1);console.log(s)"
+          test "$(docker exec cloud-sprint id -u)" != "0"
+          curl --fail http://localhost:3000/ | grep -q 'Cloud Sprint'
+      - name: Registrar resultado da integração
+        run: |
+          echo '### Integração validada' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Testes de aplicação, build Docker, HTTP e usuário sem privilégios aprovados.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'O Render publica a branch main após estes checks passarem, quando o Blueprint estiver conectado.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Logs e limpeza
+        if: always()
+        run: |
+          docker logs cloud-sprint || true
+          docker rm -f cloud-sprint || true

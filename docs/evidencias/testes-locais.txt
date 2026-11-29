@@ -1,0 +1,24 @@
+✔ criação atribui identificador e remove espaços do título (7.5793ms)
+✔ título vazio ou longo é rejeitado (0.3018ms)
+✔ responsável, situação e prioridade inválidos são rejeitados (0.1594ms)
+✔ backup válido pode ser lido e preservar identificadores (1.1044ms)
+✔ backup corrompido ou duplicado é rejeitado (0.2915ms)
+✔ busca combina texto e responsável (0.2918ms)
+✔ contagem e progresso refletem situações (0.2222ms)
+✔ alterações e exclusões recalculam o progresso (0.1948ms)
+✔ página inicial entrega a aplicação em português (14.064ms)
+✔ health check informa versão e commit (0.9699ms)
+✔ API de status não usa cache (0.7299ms)
+✔ arquivos públicos têm o MIME correto (9.8302ms)
+✔ arquivos do projeto e rotas desconhecidas ficam inacessíveis (1.0676ms)
+✔ métodos de escrita são bloqueados (0.2356ms)
+✔ HEAD retorna cabeçalhos sem conteúdo (4.5979ms)
+✔ respostas incluem proteção de conteúdo e frames (2.743ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.1785
